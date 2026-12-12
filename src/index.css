@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+
+/* Custom Sidebar Scrollbar */
+nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+nav::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+nav::-webkit-scrollbar-thumb {
+  background: #D97706;
+  border-radius: 10px;
+}
+
+nav::-webkit-scrollbar-thumb:hover {
+  background: #B45309;
+}
+
+/* Firefox */
+nav {
+  scrollbar-width: thin;
+  scrollbar-color: #D97706 #111111;
+}
+

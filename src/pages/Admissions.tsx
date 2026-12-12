@@ -1,0 +1,9 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import MotionSection from "../utils/MotionSections";
+
+const steps = ["Get in touch with our admissions team", "Prepare the learner’s relevant school records", "Arrange a conversation and school visit", "Receive guidance on the next steps"];
+
+export default function Admissions() {
+  return <div className="mx-auto max-w-7xl px-6 py-20 md:px-8"><MotionSection className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Admissions</p><h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900">Start your BADUKSA journey.</h1><p className="mt-5 text-lg leading-8 text-slate-600">We’re glad you’re considering our school. Our team can help you understand the process and find the information you need.</p></MotionSection><div className="mt-12 grid gap-10 md:grid-cols-[1fr_0.8fr]"><MotionSection className="rounded-2xl border border-slate-200 p-8"><h2 className="text-xl font-bold text-slate-900">A simple process</h2><ol className="mt-6 space-y-5">{steps.map((step, i) => <li key={step} className="flex gap-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-sm font-bold text-amber-800">{i + 1}</span><span className="pt-1 text-sm leading-6 text-slate-600">{step}</span></li>)}</ol></MotionSection><MotionSection delay={0.1} className="rounded-2xl bg-[#171717] p-8 text-white"><h2 className="text-xl font-bold">Ready to take the next step?</h2><p className="mt-3 text-sm leading-6 text-slate-300">Send us an enquiry and we’ll help you get started.</p><Link to="/apply" className="mt-7 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-5 py-3 text-sm font-bold text-black hover:bg-amber-500">Make an enquiry <ArrowRight size={16} /></Link></MotionSection></div></div>;
+}
