@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Mail } from "lucide-react";
-import MotionSection from "../utils/MotionSections";
+import MotionSection from "../../utils/MotionSections";
 
 export default function Apply() {
   return <div className="mx-auto max-w-7xl px-6 py-20 md:px-8"><MotionSection className="max-w-3xl"><Link to="/admissions" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-amber-700"><ArrowLeft size={15} /> Admissions information</Link><p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Apply to BADUKSA</p><h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900">Let’s talk about your learner’s next chapter.</h1><p className="mt-5 text-lg leading-8 text-slate-600">Our admissions team will guide you through availability, requirements, and the application process.</p></MotionSection><MotionSection delay={0.1} className="mt-10 max-w-2xl rounded-2xl bg-[#171717] p-8 text-white"><Mail className="text-amber-500" size={26} /><h2 className="mt-5 text-xl font-bold">Send an admissions enquiry</h2><p className="mt-3 text-sm leading-6 text-slate-300">Email us with the learner’s name, current year level, and your preferred way for us to get back to you.</p><a href="mailto:info@baduksa.edu?subject=BADUKSA%20Admissions%20Enquiry" className="mt-6 inline-flex rounded-lg bg-amber-600 px-5 py-3 text-sm font-bold text-black hover:bg-amber-500">Email admissions</a></MotionSection></div>;

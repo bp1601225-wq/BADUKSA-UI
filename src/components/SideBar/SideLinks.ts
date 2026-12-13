@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 
 export const navigation = [
+
+    
   {
     label: "Dashboard",
     to: "/dashboard",
@@ -38,7 +40,7 @@ export const navigation = [
     children: [
       {
         label: "Admission Applications",
-        to: "/admissions",
+        to: "/admissions-app",
       },
       {
         label: "Approved Admissions",

@@ -1,22 +1,24 @@
 import { Route, Routes } from 'react-router-dom';
 import AppLayout from '../components/layout/AppLayout';
 import PublicLayout from '../components/layout/PublicLayout';
-import About from '../pages/About';
-import Academics from '../pages/Academics';
-import Admissions from '../pages/Admissions';
-import Apply from '../pages/Apply';
-import Contact from '../pages/Contact';
+import Admissions from '../pages/Public/RegitserSchools';
+import Apply from '../pages/Public/Apply';
+import Contact from '../pages/Public/Contact';
 import Dashboard from '../pages/Dashboard/Dashboard';
 import DeliverablesManagement from '../pages/Deliverables/DeliverablesOverView';
-import Home from '../pages/Home';
+import Home from '../pages/Public/Home';
 import Login from '../pages/Login/Login';
-import NewsEvents from '../pages/NewsEvents';
+import NewsEvents from '../pages/Public/NewsEvents';
 import NotFound from '../pages/NotFound';
 import PendingReview from '../pages/Reviews/PendingReviews';
 import Reports from '../pages/Reports/Reports';
 import SettingsScreen from '../pages/Settings/Settings';
 import StaffInformation from '../pages/Staffs_Information/Staff_Information';
 import StaffList from '../pages/Staffs_Information/StaffList';
+import Benefits from '../pages/Public/About';
+import Modules from '../pages/Public/Academics';
+import RegisterSchool from '../pages/Public/RegitserSchools';
+import SchoolRegistrationSuccess from '../pages/Public/RegisterSucess';
 
 export function AppRoutes() {
   return (
@@ -25,13 +27,18 @@ export function AppRoutes() {
 
       <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="academics" element={<Academics />} />
-        <Route path="admissions" element={<Admissions />} />
+        <Route path="/benefits" element={<Benefits />} />
+        <Route path="/modules" element={<Modules />} />
+        <Route path="/register" element={<RegisterSchool />} />
+
+        <Route path="/admissions" element={<Admissions />} />
         <Route path="news-events" element={<NewsEvents />} />
         <Route path="contact" element={<Contact />} />
         <Route path="apply" element={<Apply />} />
         <Route path="portal/login" element={<Login />} />
+
+        <Route path="/registration-sucess" element={<SchoolRegistrationSuccess/>} />
+
       </Route>
 
       <Route element={<AppLayout />}>

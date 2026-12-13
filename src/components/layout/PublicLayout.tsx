@@ -5,7 +5,6 @@ import {
   Menu,
   X,
   GraduationCap,
-  ChevronDown,
   ArrowRight,
 } from "lucide-react";
 
@@ -16,9 +15,9 @@ function PublicLayout() {
 
   const navLinks = [
     { label: "Home", to: "/" },
-    { label: "About Us", to: "/about" },
-    { label: "Academics", to: "/academics" },
-    { label: "Admissions", to: "/admissions" },
+    { label: "Platform Benefits", to: "/benefits" },
+    { label: "Modules", to: "/modules" },
+    { label: "School Application", to: "/register" },
     { label: "News & Events", to: "/news-events" },
     { label: "Contact", to: "/contact" },
   ];
@@ -47,9 +46,9 @@ function PublicLayout() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#171717] text-amber-500">
+            {/* <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#171717] text-amber-500">
               <GraduationCap size={25} />
-            </div>
+            </div> */}
 
             <div>
               <h1 className="text-xl font-extrabold tracking-tight">

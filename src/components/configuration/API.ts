@@ -3,21 +3,17 @@ import { toast } from "sonner";
 
 const API = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
-  headers: {
-    "Content-Type": "application/json",
-  },
+  // headers: {
+  //   "Content-Type": "application/json",
+  // },
   withCredentials: true,
+  timeout:10000
 });
 
 
 // Request interceptor
 API.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("token");
-
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+(config) => {
 
     return config;
   },
@@ -34,13 +30,6 @@ API.interceptors.response.use(
   },
 
   (error) => {
-
-    if (error.response?.status === 401) {
-      localStorage.removeItem("token");
-
-      window.location.href = "/login";
-    }
-
     return Promise.reject(error);
   }
 );
@@ -49,16 +38,25 @@ API.interceptors.response.use(
 
 export const handleAxiosError = (error: unknown) => {
   if (axios.isAxiosError(error)) {
-
-
     console.error("Axios Error:", error.response?.data);
 
     const errorData = error.response?.data;
 
+    // Handle Joi validation errors
+    if (Array.isArray(errorData?.errors) && errorData.errors.length > 0) {
+      errorData.errors.forEach((message: string) => {
+        toast.error(message);
+      });
+
+      return errorData;
+    }
+
+    // Handle other API errors
     toast.error(
       errorData?.message ||
       errorData?.error ||
       errorData?.res ||
+      error.message ||
       "Something went wrong."
     );
 

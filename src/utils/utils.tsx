@@ -38,3 +38,137 @@ export function InputText({ register }: InputTextProps) {
     />
   );
 }
+
+
+
+// import Select from "react-select";
+
+// const schoolTypes = [
+//   { value: "BASIC", label: "Basic School" },
+//   { value: "SECONDARY", label: "Secondary School" },
+//   { value: "TERTIARY", label: "Tertiary Institution" },
+// ];
+
+// export  function SchoolTypeSelect() {
+//   return (
+//     <Select
+//       options={schoolTypes}
+//       placeholder="Select school type"
+//       isSearchable
+//       isClearable
+//       classNamePrefix="school-select"
+//       menuPlacement="auto"
+//     />
+//   );
+// }
+
+
+import Select, { type Props as SelectProps } from "react-select";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface CustomSelectProps extends SelectProps<SelectOption, false> {}
+
+export  function CustomSelect(props: CustomSelectProps) {
+  return (
+    <Select<SelectOption, false>
+      {...props}
+      styles={{
+        control: (base, state) => ({
+          ...base,
+          minHeight: "44px",
+          borderRadius: "8px",
+          borderColor: state.isFocused ? "#d97706" : "#e5e7eb",
+          boxShadow: state.isFocused ? "0 0 0 1px #d97706" : "none",
+          "&:hover": { borderColor: "#d97706" },
+          backgroundColor: "#fff",
+          cursor: "pointer",
+        }),
+        valueContainer: (base) => ({
+          ...base,
+          padding: "2px 12px",
+        }),
+        placeholder: (base) => ({
+          ...base,
+          color: "#94a3b8",
+          fontSize: "13px",
+        }),
+        singleValue: (base) => ({
+          ...base,
+          color: "#171717",
+          fontSize: "13px",
+          fontWeight: 500,
+        }),
+        input: (base) => ({
+          ...base,
+          color: "#171717",
+          fontSize: "13px",
+        }),
+        dropdownIndicator: (base) => ({
+          ...base,
+          color: "#64748b",
+          "&:hover": { color: "#d97706" },
+        }),
+        clearIndicator: (base) => ({
+          ...base,
+          color: "#94a3b8",
+          "&:hover": { color: "#d97706" },
+        }),
+        indicatorSeparator: () => ({ display: "none" }),
+        menu: (base) => ({
+          ...base,
+          borderRadius: "8px",
+          overflow: "hidden",
+          border: "1px solid #262626",
+          boxShadow: "0 10px 25px rgba(0,0,0,0.12)",
+          zIndex: 50,
+        }),
+        menuList: (base) => ({
+          ...base,
+          padding: "5px",
+        }),
+        option: (base, state) => ({
+          ...base,
+          borderRadius: "5px",
+          padding: "10px 12px",
+          fontSize: "13px",
+          cursor: "pointer",
+          backgroundColor: state.isSelected
+            ? "#171717"
+            : state.isFocused
+              ? "#fff7ed"
+              : "#fff",
+          color: state.isSelected ? "#f59e0b" : "#171717",
+          "&:active": { backgroundColor: "#fef3c7" },
+        }),
+      }}
+    />
+  );
+}
+
+// import { Controller, useForm } from "react-hook-form";
+
+// const { control, handleSubmit } = useForm();
+
+// <Controller
+//   name="schoolType"
+//   control={control}
+//   render={({ field }) => (
+//     <CustomSelect
+//       {...field}
+//       options={schoolTypes}
+//       onChange={(option) => field.onChange(option?.value)}
+//     />
+//   )}
+// />
+
+
+  
+export const inputClass =
+"w-full rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-[#171717] outline-none transition focus:border-amber-600";
+
+export const labelClass =
+"mb-1.5 block text-sm font-semibold text-slate-700";
