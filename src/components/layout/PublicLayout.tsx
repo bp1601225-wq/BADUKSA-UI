@@ -17,8 +17,8 @@ function PublicLayout() {
     { label: "Home", to: "/" },
     { label: "Platform Benefits", to: "/benefits" },
     { label: "Modules", to: "/modules" },
-    { label: "School Application", to: "/register" },
-    { label: "News & Events", to: "/news-events" },
+    { label: "School Registration", to: "/register" },
+    { label: "Admission", to: "/admissions" },
     { label: "Contact", to: "/contact" },
   ];
 
@@ -82,12 +82,7 @@ function PublicLayout() {
 
           {/* Actions */}
           <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              to="/portal/login"
-              className="text-xs font-semibold text-slate-700 hover:text-amber-700"
-            >
-              Student Portal
-            </Link>
+         
 
             <Link
               to="/apply"

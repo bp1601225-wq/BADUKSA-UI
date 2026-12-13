@@ -3,6 +3,8 @@ Building2,
 CheckCircle2,
 GraduationCap,
 ShieldCheck,
+Sparkles,
+TrendingUpDownIcon,
 Upload,
 X,
 } from "lucide-react";
@@ -204,8 +206,11 @@ return (
 <div className="grid items-start gap-10 lg:grid-cols-[0.75fr_1.25fr]">
   {/* Information */}
   <MotionSection className="lg:sticky lg:top-8">
-    <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">
+    <p className="flex items-center  gap-3 text-xs  uppercase tracking-[0.18em] text-green-700 font-bold border-l-4 p-2 rounded-lg">
       Get Started
+
+      <Sparkles />
+      <TrendingUpDownIcon />
     </p>
 
     <h2 className="mt-2 text-2xl font-black leading-tight text-[#171717]">

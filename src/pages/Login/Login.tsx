@@ -11,8 +11,8 @@ import {
 } from "lucide-react";
 import { Button } from "@mui/material";
 import { toast } from "sonner";
-import API from "../../components/configuration/API";
 import { authClient } from "../../Authentication/auth-client";
+import { handleAxiosError } from "../../components/configuration/API";
 
 interface LoginLocationState {
   email?: string;
@@ -22,6 +22,7 @@ interface LoginLocationState {
 const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
+
 
   const state = location.state as LoginLocationState | null;
 
@@ -48,9 +49,11 @@ const Login = () => {
     });
 
     if (error) {
-      toast.error(error.message || "Invalid email or password.");
+      toast.error(error.status);
       return;
     }
+
+    handleAxiosError(error)
 
     toast.success("Login successful.");
     navigate("/dashboard", { replace: true });

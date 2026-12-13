@@ -1,3 +1,5 @@
+
+
 export interface SchoolRegistration {
   name: string;
   email: string;

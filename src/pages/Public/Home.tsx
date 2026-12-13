@@ -4,7 +4,6 @@ import {
 ArrowRight,
 BookOpen,
 HeartHandshake,
-Trophy,
 GraduationCap,
 Users,
 ShieldCheck,

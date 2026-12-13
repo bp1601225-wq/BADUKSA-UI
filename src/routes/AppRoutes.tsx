@@ -1,14 +1,12 @@
 import { Route, Routes } from 'react-router-dom';
 import AppLayout from '../components/layout/AppLayout';
 import PublicLayout from '../components/layout/PublicLayout';
-import Admissions from '../pages/Public/RegitserSchools';
 import Apply from '../pages/Public/Apply';
 import Contact from '../pages/Public/Contact';
 import Dashboard from '../pages/Dashboard/Dashboard';
 import DeliverablesManagement from '../pages/Deliverables/DeliverablesOverView';
 import Home from '../pages/Public/Home';
 import Login from '../pages/Login/Login';
-import NewsEvents from '../pages/Public/NewsEvents';
 import NotFound from '../pages/NotFound';
 import PendingReview from '../pages/Reviews/PendingReviews';
 import Reports from '../pages/Reports/Reports';
@@ -19,6 +17,10 @@ import Benefits from '../pages/Public/About';
 import Modules from '../pages/Public/Academics';
 import RegisterSchool from '../pages/Public/RegitserSchools';
 import SchoolRegistrationSuccess from '../pages/Public/RegisterSucess';
+import { ProtectedRoutes } from './ProtectedRoutes';
+import Admissions from '../pages/Public/Admissions';
+import AdmissionsApplication from '../pages/Public/Admissions';
+import ChildrenAdmission from '../pages/Public/SubmitForChildren';
 
 export function AppRoutes() {
   return (
@@ -31,16 +33,29 @@ export function AppRoutes() {
         <Route path="/modules" element={<Modules />} />
         <Route path="/register" element={<RegisterSchool />} />
 
-        <Route path="/admissions" element={<Admissions />} />
-        <Route path="news-events" element={<NewsEvents />} />
+        <Route path="/admissions" element={<AdmissionsApplication />} />
+        {/* <Route path="news-events" element={<NewsEvents />} /> */}
         <Route path="contact" element={<Contact />} />
         <Route path="apply" element={<Apply />} />
+
+
+
+
         <Route path="portal/login" element={<Login />} />
 
         <Route path="/registration-sucess" element={<SchoolRegistrationSuccess/>} />
 
       </Route>
 
+      <Route element={<AppLayout />} 
+      />
+
+<Route
+  path="/school/:id/admission"
+  element={<ChildrenAdmission />}
+/>
+
+<Route element = {<ProtectedRoutes />}>
       <Route element={<AppLayout />}>
         <Route path="/pending-review" element={<PendingReview />} />
         <Route path="/my-deliverables" element={<DeliverablesManagement />} />
@@ -49,6 +64,7 @@ export function AppRoutes() {
         <Route path="/staff-list" element={<StaffList />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/settings" element={<SettingsScreen />} />
+</Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />

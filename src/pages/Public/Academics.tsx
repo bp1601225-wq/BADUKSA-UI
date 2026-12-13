@@ -12,6 +12,7 @@ import {
   Bus,
   ArrowRight,
   CheckCircle2,
+  BuildingComplex,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import MotionSection from "../../utils/MotionSections";
@@ -77,6 +78,12 @@ const modules = [
     text: "Organise school transport information and keep track of vehicles and student transport arrangements.",
     features: ["Vehicle records", "Transport routes", "Student assignments"],
   },
+  {
+    icon: BuildingComplex,
+    title: "Asset Management",
+    text: "Track and manage school asset records.",
+    features: ["Asset records", "Asset Assignment", "Cost incurred"],
+  },
 ];
 
 export default function Modules() {
@@ -115,7 +122,7 @@ export default function Modules() {
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-20">
         <div className="mb-9 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
+            <p className="text-[14px] font-bold uppercase tracking-[0.2em] text-green-700 bg-green-100 rounded-full p-2 mb-4" >
               Explore the platform
             </p>
            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
@@ -123,7 +130,7 @@ export default function Modules() {
 </h2>
           </div>
 
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 font-bold animate-pulse">
             Essential tools for everyday school operations.
           </p>
         </div>
@@ -132,7 +139,7 @@ export default function Modules() {
           {modules.map(({ icon: Icon, title, text, features }, i) => (
             <MotionSection key={title} delay={i * 0.04}>
               <div className="h-full border-b border-slate-200 pb-7">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-200 text-green-700">
                   <Icon size={22} />
                 </div>
 
@@ -152,7 +159,7 @@ export default function Modules() {
                     >
                       <CheckCircle2
                         size={14}
-                        className="shrink-0 text-amber-700"
+                        className="shrink-0 text-green-700"
                       />
                       {feature}
                     </li>
