@@ -13,14 +13,17 @@ import Reports from '../pages/Reports/Reports';
 import SettingsScreen from '../pages/Settings/Settings';
 import StaffInformation from '../pages/Staffs_Information/Staff_Information';
 import StaffList from '../pages/Staffs_Information/StaffList';
-import Benefits from '../pages/Public/About';
+import Benefits from '../pages/Public/PlatFormBenefits';
 import Modules from '../pages/Public/Academics';
 import RegisterSchool from '../pages/Public/RegitserSchools';
 import SchoolRegistrationSuccess from '../pages/Public/RegisterSucess';
 import { ProtectedRoutes } from './ProtectedRoutes';
-import Admissions from '../pages/Public/Admissions';
-import AdmissionsApplication from '../pages/Public/Admissions';
+import Admissions from '../pages/Public/Admission/Admissions';
+import AdmissionsApplication from '../pages/Public/Admission/Admissions';
 import ChildrenAdmission from '../pages/Public/SubmitForChildren';
+import AdmissionApplicationDetails from '../pages/Public/Admission/AdmissionApplicationSuccess';
+import AdmissionTracking from '../pages/Public/Admission/AdmissionTracking';
+import ClaimSchool from '../pages/Public/ClaimSchool';
 
 export function AppRoutes() {
   return (
@@ -34,6 +37,12 @@ export function AppRoutes() {
         <Route path="/register" element={<RegisterSchool />} />
 
         <Route path="/admissions" element={<AdmissionsApplication />} />
+
+        <Route path="/admissions-tracking" element={<AdmissionTracking />} />
+
+        <Route path="/claim-school" element={<ClaimSchool />} />
+
+
         {/* <Route path="news-events" element={<NewsEvents />} /> */}
         <Route path="contact" element={<Contact />} />
         <Route path="apply" element={<Apply />} />
@@ -41,9 +50,14 @@ export function AppRoutes() {
 
 
 
+
+
         <Route path="portal/login" element={<Login />} />
 
         <Route path="/registration-sucess" element={<SchoolRegistrationSuccess/>} />
+
+        <Route path="/admission-application-success" element={<AdmissionApplicationDetails/>} />
+
 
       </Route>
 

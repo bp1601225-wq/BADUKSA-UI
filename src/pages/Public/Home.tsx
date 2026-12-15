@@ -2,13 +2,10 @@
 import { Link } from "react-router-dom";
 import {
 ArrowRight,
-BookOpen,
-HeartHandshake,
 GraduationCap,
 Users,
 ShieldCheck,
 Sparkles,
-MoveUpRight,
 CheckCircle2,
 } from "lucide-react";
 import MotionSection from "../../utils/MotionSections";
@@ -55,23 +52,32 @@ discover how our solutions can support your institution, or
 talk to us about your school's needs.
 </p>
 
-<div className="mt-10 flex flex-wrap gap-4">
-<Link
-  to="/contact"
-  className="group inline-flex items-center gap-3 rounded-lg bg-amber-600 px-6 py-4 text-sm font-bold text-black transition hover:bg-amber-500"
->
-  Get in touch
-  <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-</Link>
+<span className="mt-10 flex gap-4">
 
-<Link
-  to="/about"
-  className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-6 py-4 text-sm font-semibold text-white transition hover:border-amber-500 hover:bg-white/5"
->
-  Explore BADUKSA
-  <MoveUpRight size={16} />
-</Link>
-</div>
+
+
+      <Link
+        to="/modules"
+        className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-green-600 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-green-500"
+      >
+        Register Your School
+        <ArrowRight
+          size={17}
+          className="transition-transform group-hover:translate-x-1"
+        />
+      </Link>
+  
+      <Link
+        to="/modules"
+        className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-amber-600 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-500"
+      >
+       Explore Benefits
+        <ArrowRight
+          size={17}
+          className="transition-transform group-hover:translate-x-1"
+        />
+      </Link>
+</span>
 
 <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/10 pt-7">
 <div className="flex items-center gap-2 text-sm text-white/60">
@@ -227,6 +233,8 @@ talk to us about your school's needs.
         visit your school.
       </p>
 
+<span className="flex items-center gap-3">
+
       <Link
         to="/modules"
         className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-amber-600 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-500"
@@ -237,6 +245,9 @@ talk to us about your school's needs.
           className="transition-transform group-hover:translate-x-1"
         />
       </Link>
+
+</span>
+
     </MotionSection>
 
     {/* RIGHT CONTENT */}

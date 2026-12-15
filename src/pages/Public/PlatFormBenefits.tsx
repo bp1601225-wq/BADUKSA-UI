@@ -9,6 +9,9 @@ import {
   CalendarDays,
   Database,
   Droplets,
+  Sparkles,
+  User2,
+  UserCheck,
 } from "lucide-react";
 import MotionSection from "../../utils/MotionSections";
 
@@ -123,10 +126,64 @@ function Benefits() {
         </div>
       </section>
 
+
+
+{/* School visibility */}
+<section className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-28 border-l-5 rounded-lg mt-2 border-blue-500 mt-5 border-r-5">
+  <div className="grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+
+    <MotionSection>
+    <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-blue-700/15 bg-blue-50/70 px-4 py-2">
+
+  <Sparkles size={15} className="text-blue-700" />
+  <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-800">
+ School Visibilily
+  </span>
+  <span className="relative flex h-2 w-2">
+    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-60" />
+    <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
+  </span>
+</div>
+
+      <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight  sm:text-4xl md:text-5xl">
+        Automatic
+        <span className="text-blue-700 flex items-center gap-2"> Online Prescence.
+        <UserCheck size={50} className="animate-pulse"/>
+
+
+        </span>
+      </h2>
+    </MotionSection>
+
+    <MotionSection delay={0.1}>
+    <p className="max-w-2xl text-base leading-8 text-slate-600">
+Your scool is visibile on our platform and any one can apply for admission, you do not need to stress hard with admission management, manage the whole process entirely without stepping foot in your school
+</p>
+
+
+      <Link
+        to="/admissions"
+        className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-green-700 hover:text-green-800"
+      >
+        Discover the Admission Process
+        <ArrowRight size={16} />
+      </Link>
+    </MotionSection>
+
+  </div>
+</section>
+
+
+
+
+
+
+
+
       {/* CENTRALISED MANAGEMENT */}
       <section className="mx-auto max-w-7xl px-6 py-16 md:px-8 md:py-20">
         <MotionSection className="max-w-xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-green-700 ">
             One central platform
           </p>
 

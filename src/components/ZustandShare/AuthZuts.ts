@@ -1,79 +1,73 @@
-import { create } from "zustand";
-import API, { handleAxiosError } from "../configuration/API";
-import { toast } from "sonner";
 
-type User = {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-};
+import { create } from "zustand";
+import { authClient } from "../../Authentication/auth-client";
+import type { UserType } from "../../GlobalTypes";
+import { handleAxiosError } from "../configuration/API";
 
 type AuthType = {
-    currentUser: User | null;
-    
-  token: string | null;
-
-  Login: (email: string, password: string) => Promise<boolean>;
+  CurrentUser: UserType | null;
+  Login: (email: string, password: string) => Promise<void>;
+  GetSession: () => Promise<void>;
   Logout: () => Promise<void>;
 };
 
 export const useAuthStore = create<AuthType>((set) => ({
-//   currentUser: null,
-currentUser: JSON.parse(localStorage.getItem("user") || "null"),
-
-  token: localStorage.getItem("token"),
+  CurrentUser: null,
 
   Login: async (email, password) => {
     try {
-      const response = await API.post("/authenticate", {
-        email,
-        password,
-      });
 
+   
+   const { error } = await authClient.signIn.email({
+      email,
+      password,
+    });
 
-    //   console.log(response.data)
-
-      
-      const { data, success } = response.data
-
-      const {token, user} = data
-
-//   console.log(user, token)
-
-     if (success === true) {
-  console.log("USER FROM BACKEND:", user);
-
-  localStorage.setItem("token", token);
-  localStorage.setItem("user", JSON.stringify(user));
-
-  set({
-    token,
-    currentUser: user,
-  });
-
-  console.log("SAVED USER:", user);
-
-//   toast.success("You are welcome back bro");
-
-  return true;
-}
-
-      return false;
-
-    } catch (error) {
-      handleAxiosError(error);
-
-      return false;
+    if (error) {
+      throw new Error(error.message);
     }
+
+    const { data: session, error: sessionError } =
+      await authClient.getSession();
+
+    if (sessionError || !session) {
+      throw new Error("Unable to retrieve session.");
+    }
+
+    set({
+      CurrentUser: session.user as UserType,
+    });
+   
+   
+    } catch (error) {
+      handleAxiosError(error)
+    }
+   
+   
+    
+  },
+
+  GetSession: async () => {
+
+    try {
+ const { data: session } = await authClient.getSession();
+
+    set({
+      CurrentUser: session?.user
+        ? (session.user as UserType)
+        : null,
+    });
+    } catch (error) {
+      handleAxiosError(error)
+    }
+   
   },
 
   Logout: async () => {
-    localStorage.removeItem("token");
+    await authClient.signOut();
 
     set({
-      token: null,
-      currentUser: null,
+      CurrentUser: null,
     });
   },
 }));

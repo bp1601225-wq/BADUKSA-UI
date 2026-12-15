@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   UserRound,
   Users,
@@ -10,7 +10,6 @@ import {
   Mail,
   School,
   ArrowRight,
-  MapPin,
   Loader2,
   AlertCircle,
   Globe2,
@@ -19,6 +18,13 @@ import {
 } from "lucide-react";
 
 import API, { handleAxiosError } from "../../components/configuration/API";
+
+import {useForm} from "react-hook-form"
+import MotionSection from "../../utils/MotionSections";
+import { ErrorText, inputClass, labelClass } from "../../utils/utils";
+import type { AdmissionAppication } from "../../GlobalTypes";
+import { toast } from "sonner";
+
 
 interface SchoolData {
   id: string;
@@ -34,6 +40,52 @@ const ChildrenAdmission = () => {
   const [school, setSchool] = useState<SchoolData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<boolean>(false);
+
+
+  const navigate = useNavigate()
+
+
+
+// REACT HOOK FORM
+
+const {register, handleSubmit, formState:{errors, isSubmitting}} = useForm<AdmissionAppication>()
+
+const SubmitApplication = async (data:AdmissionAppication) => {
+
+  try {
+
+ 
+
+const AdmissionPayload = {
+  schoolId:id,
+  ...data
+}
+
+
+
+// console.log(AdmissionPayload)
+
+const response = await API.post("/apply-school-admissions", AdmissionPayload)
+
+toast.success(response.data.message)
+
+console.log(response.data.data)
+
+
+navigate ("/admission-application-success",
+  {
+    state:response.data.data
+  }
+)
+
+console.log(response.data.data)
+
+ } catch (error){
+    handleAxiosError(error)
+  }
+
+} 
+
 
   useEffect(() => {
     const GetSchool = async () => {
@@ -59,11 +111,6 @@ const ChildrenAdmission = () => {
     }
   }, [id]);
 
-  const inputClass =
-    "w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#171717] outline-none transition placeholder:text-slate-400 focus:border-amber-600";
-
-  const labelClass =
-    "mb-1.5 block text-xs font-bold text-[#171717]";
 
   return (
     <div className="min-h-screen bg-white px-4 py-5 md:px-7">
@@ -181,7 +228,9 @@ const ChildrenAdmission = () => {
           </aside>
 
           {/* RIGHT: Admission form */}
-          <section className="min-w-0">
+
+          <form onSubmit={handleSubmit(SubmitApplication)}>
+          <MotionSection className="min-w-0">
 
             {/* Applicant information */}
             <div className="border-l-4 rounded-lg border-blue-600 pl-4">
@@ -197,10 +246,17 @@ const ChildrenAdmission = () => {
                 <div className="sm:col-span-2">
                   <label className={labelClass}>Applicant Full Name</label>
                   <input
+                  {...register("applicantName",{
+                    required:"applicant name is required"
+                  })}
                     type="text"
                     placeholder="Enter student's full name"
                     className={inputClass}
                   />
+{errors && 
+<ErrorText text = {errors.applicantName?.message}
+/>
+}
                 </div>
 
                 <div>
@@ -211,19 +267,34 @@ const ChildrenAdmission = () => {
                       className="absolute left-3 top-3 text-slate-400"
                     />
                     <input
+                    {...register("dateOfBirth", {
+                      required:"applicants date of birth is required"
+                    })}
                       type="date"
                       className={`${inputClass} pl-9`}
                     />
+{errors && 
+<ErrorText text = {errors.dateOfBirth?.message}
+/>
+} 
                   </div>
                 </div>
 
                 <div>
                   <label className={labelClass}>Gender</label>
-                  <select className={inputClass} defaultValue="">
+                  <select className={inputClass} 
+                  {...register("gender",{
+                    required:"Applicant must be either Male or a female"
+                  })}
+                  defaultValue="">
                     <option value="" disabled>Select gender</option>
                     <option value="MALE">Male</option>
                     <option value="FEMALE">Female</option>
                   </select>
+{errors && 
+<ErrorText text = {errors.gender?.message}
+/>
+} 
                 </div>
 
               </div>
@@ -245,10 +316,19 @@ const ChildrenAdmission = () => {
                     Parent / Guardian Full Name
                   </label>
                   <input
+                  {...register("parentName", {
+                    required:"Parent or Guardian full name is required"
+                  })}
                     type="text"
                     placeholder="Enter parent or guardian name"
                     className={inputClass}
                   />
+
+                  {errors && 
+<ErrorText text = {errors.parentName?.message}
+/>
+} 
+     
                 </div>
 
                 <div>
@@ -259,11 +339,22 @@ const ChildrenAdmission = () => {
                       className="absolute left-3 top-3 text-slate-400"
                     />
                     <input
-                      type="tel"
+{...register("parentPhone",{
+  required:"Parents / Guardian Contact is required"
+})}
+              type="tel"
                       placeholder="e.g. 024 000 0000"
                       className={`${inputClass} pl-9`}
                     />
                   </div>
+                  
+
+                  {errors && 
+<ErrorText text = {errors.parentPhone?.message}
+/>
+} 
+     
+
                 </div>
 
                 <div>
@@ -276,11 +367,24 @@ const ChildrenAdmission = () => {
                       className="absolute left-3 top-3 text-slate-400"
                     />
                     <input
+{...register("parentEmail",{
+  required:"Parents / Guardian email is required"
+})}
+       
+
+
                       type="email"
                       placeholder="example@email.com"
                       className={`${inputClass} pl-9`}
                     />
                   </div>
+
+                                    {errors && 
+<ErrorText text = {errors.parentEmail?.message}
+/>
+} 
+     
+
                 </div>
 
               </div>
@@ -302,6 +406,10 @@ const ChildrenAdmission = () => {
                     Previous School <span className="font-normal text-slate-400">(Optional)</span>
                   </label>
                   <input
+                  {...register("previousSchool",{
+  required:"Previous School is required"
+})}
+       
                     type="text"
                     placeholder="Enter previous school"
                     className={inputClass}
@@ -309,7 +417,7 @@ const ChildrenAdmission = () => {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Class Applying For</label>
+                  <label className={labelClass}>Class Applying For (optional)</label>
                   <select className={inputClass} defaultValue="">
                     <option value="" disabled>Select class</option>
                   </select>
@@ -326,16 +434,17 @@ const ChildrenAdmission = () => {
               </p>
 
               <button
-                type="button"
+                type="submit"
                 disabled={loading || error || !school}
                 className="flex items-center justify-center gap-2 rounded-lg bg-[#171717] px-6 py-3 text-sm font-bold text-white transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                Submit Application
-                <ArrowRight size={17} />
+                {isSubmitting ? "Submitting .... " : "Submit Application" }
+                {/* <ArrowRight size={17} /> */}
               </button>
 
             </div>
-          </section>
+          </MotionSection>
+          </form>
         </div>
       </div>
     </div>

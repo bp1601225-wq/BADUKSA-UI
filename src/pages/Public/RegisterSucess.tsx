@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { replace, useLocation, useNavigate } from "react-router-dom";
 import {
   CheckCircle2,
   Mail,
@@ -14,10 +14,12 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  Hash,
 } from "lucide-react";
 import { Button } from "@mui/material";
 import API, { handleAxiosError } from "../../components/configuration/API";
 import { toast } from "sonner";
+import MotionSection from "../../utils/MotionSections";
 
 interface RegistrationState {
   schoolType: string;
@@ -25,6 +27,8 @@ interface RegistrationState {
   phone: string;
   id: string;
   email?: string;
+  registrationNumber:string
+
 }
 
 const SchoolRegistrationSuccess = () => {
@@ -36,17 +40,32 @@ const SchoolRegistrationSuccess = () => {
   const [email, setEmail] = useState(school?.email ?? "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+useEffect(() => {
+  if (!school?.id) {
+    navigate("/", { replace: true });
+  }
+}, [school, navigate]);
+
+if (!school?.id) {
+  return null;
+}
+ 
+
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
 
   if (!school) {
-    return;
+    navigate("/", {
+      replace:true
+    }
+    )
   }
 
   try {
     const response = await API.post("/school-admin-account", {
-      name: school.name,
-      schoolId: school.id,
+      name: school?.name,
+      schoolId: school?.id,
       email,
       password,
     });
@@ -63,10 +82,7 @@ toast.error(error.response.data.error)
   }
 };
 
-  if (!school?.id) {
-    navigate("/");
-    return null;
-  }
+
 
   return (
     <main className="min-h-screen  px-5 py-12 md:py-16">
@@ -123,87 +139,116 @@ toast.error(error.response.data.error)
         <div className="mt-8 grid gap-7 lg:grid-cols-[0.85fr_1.15fr]">
 
           {/* School Details */}
-          <section className="h-fit rounded-2xl border-l-5 border-blue-500/80 bg-white p-6 md:p-7">
-            <div className="mb-6">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700">
-                Your registration
-              </p>
+    <MotionSection delay={0.1} className="h-fit">
+  <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md md:p-7">
 
-              <h2 className="mt-2 text-xl font-black tracking-tight text-[#171717]">
-                School overview
-              </h2>
+    <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-blue-600 via-amber-500 to-green-500" />
 
-              <p className="mt-1 text-sm text-gray-500">
-                Here are the details submitted during registration.
-              </p>
-            </div>
+    <div className="mb-6">
+      <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-amber-700">
+        Your registration
+      </p>
 
-            <div className="rounded-xl bg-[#f8f8f7] p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-amber-500">
-                  <Building2 size={22} />
-                </div>
+      <h2 className="mt-2 text-xl font-black tracking-tight text-[#171717]">
+        School overview
+      </h2>
 
-                <div className="min-w-0">
-                  <p className="truncate text-base font-bold text-[#171717]">
-                    {school.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-gray-500">
-                    School registration
-                  </p>
-                </div>
-              </div>
-            </div>
+      <p className="mt-1 text-sm text-slate-500">
+        Here are the details submitted during registration.
+      </p>
+    </div>
 
-            <div className="mt-5 space-y-5">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <GraduationCap size={18} className="text-amber-700" />
-                  <span className="text-sm text-gray-500">School type</span>
-                </div>
-                <span className="text-sm font-semibold text-[#171717]">
-                  {school.schoolType}
-                </span>
-              </div>
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+      <div className="flex items-center gap-3">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-amber-500">
+          <Building2 size={22} />
+        </div>
 
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <Phone size={17} className="text-amber-700" />
-                  <span className="text-sm text-gray-500">Phone number</span>
-                </div>
-                <span className="text-sm font-semibold text-[#171717]">
-                  {school.phone}
-                </span>
-              </div>
+        <div className="min-w-0">
+          <p className="truncate text-base font-bold text-[#171717]">
+            {school.name}
+          </p>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Registered school
+          </p>
+        </div>
+      </div>
+    </div>
 
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <ShieldCheck size={17} className="text-amber-700" />
-                  <span className="text-sm text-gray-500">Registration ID</span>
-                </div>
-                <span className="max-w-[150px] truncate text-xs font-medium text-gray-500">
-                  {school.id}
-                </span>
-              </div>
-            </div>
+    <div className="mt-6 divide-y divide-slate-100">
 
-            <div className="mt-7 border-t border-gray-100 pt-5">
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-                  <ShieldCheck size={17} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-[#171717]">
-                    Registration received
-                  </p>
-                  <p className="mt-1 text-xs leading-5 text-gray-500">
-                    Your school registration is now in our system. Your
-                    submitted school details will be used for account setup.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
+      <div className="flex items-center justify-between gap-4 py-4">
+        <div className="flex items-center gap-3">
+          <GraduationCap size={18} className="text-blue-700" />
+          <span className="text-sm text-slate-500">School type</span>
+        </div>
+        <span className="text-right text-sm font-semibold text-slate-900">
+          {school.schoolType}
+        </span>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 py-4">
+        <div className="flex items-center gap-3">
+          <Phone size={17} className="text-blue-700" />
+          <span className="text-sm text-slate-500">Phone number</span>
+        </div>
+        <span className="text-right text-sm font-semibold text-slate-900">
+          {school.phone}
+        </span>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 py-4">
+        <div className="flex items-center gap-3">
+          <Hash size={17} className="text-blue-700" />
+          <span className="text-sm text-slate-500">Registration number</span>
+        </div>
+        <span className="max-w-[170px] break-all text-right text-xs font-bold text-slate-900">
+          {school.registrationNumber}
+        </span>
+      </div>
+
+      <div className="flex items-center justify-between gap-4 py-4">
+        <div className="flex items-center gap-3">
+          <Mail size={17} className="text-blue-700" />
+          <span className="text-sm text-slate-500">School email</span>
+        </div>
+        <span className="max-w-[180px] break-all text-right text-xs font-semibold text-slate-900">
+          {school.email}
+        </span>
+      </div>
+
+      {/* <div className="flex items-center justify-between gap-4 py-4">
+        <div className="flex items-center gap-3">
+          <ShieldCheck size={17} className="text-blue-700" />
+          <span className="text-sm text-slate-500">Registration ID</span>
+        </div>
+        <span className="max-w-[150px] break-all text-right text-xs text-slate-500">
+          {school.id}
+        </span>
+      </div> */}
+
+    </div>
+
+    <div className="mt-5 rounded-xl border border-green-100 bg-green-50/60 p-4">
+      <div className="flex items-start gap-3">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-green-100 text-green-700">
+          <ShieldCheck size={18} />
+        </div>
+
+        <div>
+          <p className="text-sm font-bold text-green-900">
+            Registration received
+          </p>
+          <p className="mt-1 text-xs leading-5 text-slate-600">
+            Your school registration is in our system. These details will be
+            used to set up your administrator account.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</MotionSection>
 
           {/* Administrator Form */}
           <section className=" border border-gray-200/80 bg-white p-6  md:p-8">

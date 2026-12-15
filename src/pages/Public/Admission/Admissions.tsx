@@ -18,10 +18,10 @@ Sparkles,
   MapPin,
   Loader2,
 } from "lucide-react";
-import MotionSection from "../../utils/MotionSections";
+import MotionSection from "../../../utils/MotionSections";
 import { useState, useEffect, useRef } from "react";
-import API, { handleAxiosError } from "../../components/configuration/API";
-import { useNavigate } from "react-router-dom";
+import API, { handleAxiosError } from "../../../components/configuration/API";
+import { Link, useNavigate } from "react-router-dom";
 
 const benefits = [
 {
@@ -90,7 +90,7 @@ const navigate = useNavigate()
 try {
 setLoading(true)
 
-const response = await API.get("/admissions-apply", {
+const response = await API.get("/load-all-schools-for-admissions", {
   params: {
     SchoolName: schoolSearch?.trim() || undefined,
   },
@@ -173,13 +173,13 @@ return (
           <ArrowRight size={17} />
         </a>
 
-        <a
-          href="/track-application"
+        <Link
+          to="/admissions-tracking"
           className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-6 py-4 text-sm font-bold text-slate-800 transition hover:border-blue-600 hover:text-blue-700"
         >
           Track Application
           <ArrowUpRight size={17} />
-        </a>
+        </Link>
       </div>
 
       <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs font-semibold text-slate-500">

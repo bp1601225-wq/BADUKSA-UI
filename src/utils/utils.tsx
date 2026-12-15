@@ -172,3 +172,53 @@ export const inputClass =
 
 export const labelClass =
 "mb-1.5 block text-sm font-semibold text-slate-700";
+
+
+export function ErrorText ({text}:any){
+  return (
+    <p className="text-red-500 text-sm mt-2 font-bold leading-relaxed animate-bounce">{text}</p>
+  )
+}
+
+
+  export const Detail = ({
+    label,
+    value,
+    icon: Icon,
+  }: {
+    label: string;
+    value?: string | null;
+    icon: React.ElementType;
+  }) => (
+    <div className="flex min-w-0 items-start gap-3 py-3">
+      <Icon size={17} className="mt-0.5 shrink-0 text-gray-400" />
+
+      <div className="min-w-0">
+        <p className="text-[11px] font-medium text-gray-400">{label}</p>
+        <p className="mt-0.5 break-words text-sm font-semibold text-[#171717]">
+          {value || "Not provided"}
+        </p>
+      </div>
+    </div>
+  );
+
+  export const InfoSection = ({
+    title,
+    icon: Icon,
+    children,
+  }: {
+    title: string;
+    icon: React.ElementType;
+    children: React.ReactNode;
+  }) => (
+    <section className="min-w-0">
+      <div className="mb-2 flex items-center gap-2 border-b border-gray-100p pb-3">
+        <Icon size={17} className="text-blue-700" />
+        <h3 className="text-sm font-bold text-blue-500">{title}</h3>
+      </div>
+
+      <div className="grid gap-x-8 sm:grid-cols-2">
+        {children}
+      </div>
+    </section>
+  );

@@ -16,6 +16,7 @@
     "@mui/x-data-grid": "^9.14.0",
     "axios": "^1.20.0",
     "better-auth": "^1.7.30",
+    "dayjs": "^1.11.23",
     "framer-motion": "^13.4.0",
     "lucide-react": "^1.47.0",
     "react": "^19.2.8",

@@ -13,6 +13,7 @@ import { Button } from "@mui/material";
 import { toast } from "sonner";
 import { authClient } from "../../Authentication/auth-client";
 import { handleAxiosError } from "../../components/configuration/API";
+import { useAuthStore } from "../../components/ZustandShare/AuthZuts";
 
 interface LoginLocationState {
   email?: string;
@@ -32,7 +33,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
 
-
+const {Login} = useAuthStore()
 
 
 
@@ -43,27 +44,14 @@ const Login = () => {
   try {
     setLoading(true);
 
-    const { error } = await authClient.signIn.email({
-      email: email.trim().toLowerCase(),
-      password,
-    });
+    await Login(email, password)
 
-    if (error) {
-      toast.error(error.status);
-      return;
-    }
-
-    handleAxiosError(error)
-
-    toast.success("Login successful.");
     navigate("/dashboard", { replace: true });
 
-  } catch (error: any) {
-    console.error("Login Error:", error);
 
-    toast.error(
-      error.message || "Unable to log in. Please try again."
-    );
+  } catch (error: any) {
+    // store handles errors
+
   } finally {
     setLoading(false);
   }

@@ -120,14 +120,17 @@ console.log(response.data)
 
 toast.success(response.data.message)
 
-const {school:{schoolType, name, phone, id}} = response.data.data
+const {school:{schoolType, email, name, phone, registrationNumber, id}} = response.data.data
 
 navigate("/registration-sucess", {
   state:{
     schoolType,
     name,
     phone,
-    id
+    id,
+    email,
+  registrationNumber,
+
   }
 })
 
