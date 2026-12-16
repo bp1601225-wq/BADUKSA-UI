@@ -24,7 +24,6 @@ export default function ClaimSchool() {
 
 const navigate = useNavigate()
 
-
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
 
@@ -61,13 +60,27 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
       },
     });
 
-  } catch (error) {
-    handleRateLimit(error);
-    handleAxiosError(error);
-  } finally {
+  } 
+  
+ catch (error: any) {
+  const message = error.response?.data?.error;
+
+  if (
+    message ===
+    "An administrator account has already been created for this school. Please proceed to login."
+  ) {
+    navigate("/auth", { replace: true });
+    return;
+  }
+
+  handleRateLimit(error);
+  handleAxiosError(error);
+} finally {
     setLoading(false);
   }
 };
+
+
   return (
     <div className="min-h-screen bg-slate-50">
       <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">

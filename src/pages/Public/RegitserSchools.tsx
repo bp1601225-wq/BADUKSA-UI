@@ -19,7 +19,7 @@ import { useForm, Controller } from "react-hook-form";
 import type { SchoolRegistration } from "../../GlobalTypes";
 import API, { handleAxiosError } from "../../components/configuration/API";
 import { toast } from "sonner";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 type SchoolFormValues = Omit<SchoolRegistration, "logo">;
 
@@ -203,6 +203,11 @@ return (
   </MotionSection>
 </div>
 </section>
+
+
+{/* Claim your school */}
+
+
 
 {/* Registration */}
 <section className="mx-auto max-w-7xl px-6 py-10 md:px-8 md:py-12">
@@ -518,9 +523,16 @@ return (
             {isSubmitting ? "Performing ..." : "Register School"}
           </Button>
 
-          <p className="mt-3 text-xs text-slate-400">
+
+<div className="flex justify-between">
+      <p className="mt-3 text-xs text-slate-400">
             Your registration will be reviewed before approval.
           </p>
+
+
+          <Link to = "/claim-school" className="mt-3 text-xs text-green-700 leading-relaxed font-semibold animate-pulse">Already registred but no Adminstrator Account, Click here</Link>
+</div>
+    
         </div>
       </div>
     </form>

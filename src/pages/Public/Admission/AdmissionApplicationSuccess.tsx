@@ -42,6 +42,10 @@ interface AdmissionApplication {
   status: string;
   createdAt: string;
   updatedAt: string;
+  parentAccessId: string;
+  applicationNumber: string
+
+
 }
 
 export default function AdmissionApplicationDetails() {
@@ -50,6 +54,8 @@ export default function AdmissionApplicationDetails() {
 
   // Application is passed directly through location.state
   const application: AdmissionApplication | undefined = location.state;
+
+  console.log(`Application is`, application)
 
   // Prevent access when no application data was passed
   if (!application) {
@@ -132,12 +138,21 @@ export default function AdmissionApplicationDetails() {
             </p>
           </div>
 
+               <div className="">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
+              ParentAccess ID
+            </p>
+            <p className="text-indigo-600 text-sm font-bold">
+              {application.parentAccessId}
+            </p>
+          </div>
+
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-              Application ID
+             Student Application ID
             </p>
-            <p className="mt-1 break-all text-xs font-semibold text-gray-700">
-              {application.id}
+            <p className="mt-1 break-all text-sm font-semibold text-violet-700 font-bold">
+              {application.applicationNumber}
             </p>
           </div>
 

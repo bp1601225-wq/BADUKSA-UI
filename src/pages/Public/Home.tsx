@@ -33,7 +33,7 @@ return (
   
 <MotionSection>
 <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-4 py-2">
-<span className="h-2 w-2 rounded-full bg-amber-500" />
+<span className="h-2 w-2 rounded-full bg-amber-200" />
 <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-500">
   Welcome to BADUKSA
 </span>
@@ -43,7 +43,7 @@ return (
 Let's get your
 <br />
 school
-<span className="text-amber-500"> set up.</span>
+<span className="text-amber-300"> set up.</span>
 </h1>
 
 <p className="mt-7 max-w-xl text-base leading-8 text-white/65 md:text-lg">
@@ -69,7 +69,7 @@ talk to us about your school's needs.
   
       <Link
         to="/modules"
-        className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-amber-600 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-500"
+        className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-amber-400 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-300"
       >
        Explore Benefits
         <ArrowRight
@@ -99,7 +99,7 @@ talk to us about your school's needs.
   <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#222222] p-3 shadow-2xl">
     <div className="relative flex min-h-[390px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br from-[#343434] via-[#242424] to-[#171717] p-7 md:min-h-[470px] md:p-10">
 
-      <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-600/10 blur-3xl" />
+      <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
 
       <div className="relative">
         <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-500">
@@ -178,7 +178,7 @@ talk to us about your school's needs.
 
       <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight  sm:text-4xl md:text-5xl">
         Manage your school.
-        <span className="text-amber-500"> Anytime, anywhere.</span>
+        <span className="text-amber-400"> Anytime, anywhere.</span>
       </h2>
     </MotionSection>
 
@@ -223,7 +223,7 @@ talk to us about your school's needs.
 
       <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl md:text-5xl">
         Your entire school,
-        <span className="text-amber-500"> at a glance.</span>
+        <span className="text-amber-400"> at a glance.</span>
       </h2>
 
       <p className="mt-5 max-w-lg text-sm leading-8 text-white/65">
@@ -237,7 +237,7 @@ talk to us about your school's needs.
 
       <Link
         to="/modules"
-        className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-amber-600 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-500"
+        className="group mt-8 inline-flex items-center gap-3 rounded-lg bg-amber-400 px-6 py-3.5 text-sm font-bold text-black transition hover:bg-amber-500"
       >
         Explore all modules
         <ArrowRight

@@ -19,10 +19,10 @@ function PublicLayout() {
     { label: "Modules", to: "/modules" },
     { label: "Register School", to: "/register" },
     { label: "Claim School", to: "/claim-school" },
-
     { label: "Admissions", to: "/admissions" },
     { label: "Track Application", to: "/admissions-tracking" },
     { label: "Contact", to: "/contact" },
+  
   ];
 
   const linkStyle = ({ isActive }: { isActive: boolean }) =>
@@ -97,7 +97,7 @@ function PublicLayout() {
           {/* Desktop CTA */}
           <div className="hidden shrink-0 items-center gap-3 xl:flex">
             <Link
-              to="/portal/login"
+              to="/auth"
               className="text-xs font-bold text-slate-700 transition hover:text-blue-800"
             >
               Sign in

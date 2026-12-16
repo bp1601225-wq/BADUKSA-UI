@@ -24,11 +24,14 @@ import ChildrenAdmission from '../pages/Public/SubmitForChildren';
 import AdmissionApplicationDetails from '../pages/Public/Admission/AdmissionApplicationSuccess';
 import AdmissionTracking from '../pages/Public/Admission/AdmissionTracking';
 import ClaimSchool from '../pages/Public/ClaimSchool';
+import CreateParentPin from '../pages/Login/CreatePin';
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route path="/auth" element={<Login />} />
+      <Route path="/pin-registration" element={<CreateParentPin />} />
+      
 
       <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
@@ -52,11 +55,15 @@ export function AppRoutes() {
 
 
 
-        <Route path="portal/login" element={<Login />} />
+        {/* <Route path="portal/login" element={<Login />} /> */}
 
         <Route path="/registration-sucess" element={<SchoolRegistrationSuccess/>} />
 
         <Route path="/admission-application-success" element={<AdmissionApplicationDetails/>} />
+
+
+
+
 
 
       </Route>

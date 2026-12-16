@@ -11,7 +11,11 @@ import {
   Droplets,
   Sparkles,
   User2,
+    Wallet,
+  ShieldCheck,
+  ArrowUpRight,
   UserCheck,
+  BookOpenCheck,
 } from "lucide-react";
 import MotionSection from "../../utils/MotionSections";
 
@@ -128,6 +132,168 @@ function Benefits() {
 
 
 
+
+{/* Parent Convenience */}
+<section className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-28 border-l-5 rounded-lg mt-5 border-emerald-600 border-r-5">
+  <div className="grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-end">
+
+    <MotionSection>
+      <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-700/15 bg-emerald-50 px-4 py-2">
+
+        <Users size={15} className="text-emerald-700" />
+
+        <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-emerald-800">
+          Parent Convenience
+        </span>
+
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+        </span>
+      </div>
+
+      <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-4xl md:text-5xl">
+        Stay Connected.
+        <span className="flex items-center gap-2 text-emerald-700">
+          From Anywhere.
+          <BookOpenCheck size={42} className="shrink-0" />
+        </span>
+      </h2>
+    </MotionSection>
+
+    <MotionSection delay={0.1}>
+      <p className="max-w-2xl text-base leading-8 text-slate-600">
+        Parents no longer have to make frequent trips to school just to
+        enquire about their children's progress. With BADUKSA, they can
+        conveniently access academic reports, attendance records,
+        examination results and important school updates online, keeping
+        them informed and involved in their children's education from anywhere.
+      </p>
+
+      <Link
+        to="/"
+        className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-emerald-700 transition-colors hover:text-emerald-900"
+      >
+        Explore Digital School Management
+        <ArrowRight size={16} />
+      </Link>
+    </MotionSection>
+
+  </div>
+</section>
+
+<hr className="mx-auto my-8 h-px max-w-7xl border-0 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
+
+
+
+
+
+{/* THE BADUKSA DIFFERENCE */}
+<section className=" px-6 py-20 md:px-8 md:py-28">
+  <div className="mx-auto max-w-7xl">
+
+    {/* HEADER */}
+    <MotionSection className="max-w-3xl">
+      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-500">
+        The BADUKSA Difference
+      </p>
+
+      <h2 className="mt-5 text-3xl font-black leading-tight tracking-tight text-blue-900 sm:text-4xl md:text-5xl">
+        Every school record.
+        <br />
+        Every cedi.
+        <br />
+        <span className="text-amber-500">
+          Every action. Accounted for.
+        </span>
+      </h2>
+
+      <p className="mt-6 max-w-2xl text-sm leading-7 text-gray-400 md:text-base">
+        One connected platform for school administration, academic
+        progress, financial transparency and meaningful parent engagement.
+      </p>
+    </MotionSection>
+
+    {/* FEATURE MODULES */}
+    <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        {
+          icon: Wallet,
+          title: "Financial Transparency",
+          description:
+            "Every fee, payment, receipt and outstanding balance recorded and accounted for.",
+        },
+        {
+          icon: GraduationCap,
+          title: "Academic Intelligence",
+          description:
+            "Monitor student performance, track academic progress and identify learning gaps.",
+        },
+        {
+          icon: Users,
+          title: "Parent Engagement",
+          description:
+            "Keep parents connected to their children's academic records, attendance and school activities.",
+        },
+        {
+          icon: ShieldCheck,
+          title: "Accountability",
+          description:
+            "Keep important school activities, user actions and administrative decisions traceable.",
+        },
+      ].map((item, index) => {
+        const Icon = item.icon;
+
+        return (
+          <MotionSection key={item.title} delay={index * 0.05}>
+       <div className="group h-full bg-white p-7 transition-colors duration-300 hover:bg-emerald-50/40 md:p-8">
+  <div className="mb-12 flex items-center justify-between">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition-all duration-300 group-hover:bg-emerald-700 group-hover:text-white">
+      <Icon size={23} strokeWidth={1.8} />
+    </div>
+
+    <span className="text-xs font-bold tracking-widest text-slate-300">
+      0{index + 1}
+    </span>
+  </div>
+
+  <h3 className="text-base font-extrabold text-[#171717]">
+    {item.title}
+  </h3>
+
+  <p className="mt-3 text-sm leading-7 text-slate-600">
+    {item.description}
+  </p>
+
+  <div className="mt-8 h-px w-full bg-slate-100 transition-colors group-hover:bg-emerald-200" />
+</div>
+          </MotionSection>
+        );
+      })}
+    </div>
+
+
+
+    
+
+    {/* FOOTER */}
+    <MotionSection className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+      <p className="max-w-xl text-sm leading-6 text-gray-400">
+        More than school management. A connected ecosystem built
+        to bring every part of school life together.
+      </p>
+
+      <Link
+        to="/modules"
+        className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-amber-500 transition hover:gap-3 hover:text-amber-400"
+      >
+        Explore all modules
+        <ArrowRight size={17} />
+      </Link>
+    </MotionSection>
+
+  </div>
+</section>
 {/* School visibility */}
 <section className="mx-auto max-w-7xl px-6 py-24 md:px-8 md:py-28 border-l-5 rounded-lg mt-2 border-blue-500 mt-5 border-r-5">
   <div className="grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-end">
@@ -172,11 +338,6 @@ Your scool is visibile on our platform and any one can apply for admission, you 
 
   </div>
 </section>
-
-
-
-
-
 
 
 
@@ -228,8 +389,8 @@ Your scool is visibile on our platform and any one can apply for admission, you 
         </Link>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#171717]">
+      {/* Parent  */}
+      <section className="border-l-4 border-r-4 p-4 m-2">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-6 py-12 md:flex-row md:items-center md:px-8">
           <MotionSection className="max-w-xl">
             <h2 className="text-2xl font-black text-white">
@@ -252,6 +413,10 @@ Your scool is visibile on our platform and any one can apply for admission, you 
           </MotionSection>
         </div>
       </section>
+
+
+
+      
     </div>
   );
 }
